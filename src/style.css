@@ -1,0 +1,158 @@
+@import "tailwindcss";
+:root {
+  font: 16px/1.55 system-ui;
+  color: #173e34;
+  background: #faf9f3;
+}
+main,
+header,
+footer {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+header,
+footer,
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 22px 0;
+}
+header {
+  border-bottom: 1px solid #d7dbce;
+}
+footer {
+  border-top: 1px solid #d7dbce;
+  margin-top: 64px;
+  color: #54675d;
+  font-size: 0.85rem;
+}
+main {
+  min-height: 68vh;
+  padding-top: 36px;
+}
+h1,
+h2,
+.brand {
+  font: bold clamp(2.4rem, 5vw, 4.6rem)/1 Georgia;
+  letter-spacing: -0.055em;
+  margin-bottom: 24px;
+}
+.brand,
+h2 {
+  font-size: 1.9rem;
+}
+.brand {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+h3 {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 21px;
+  border-radius: 99px;
+  background: #164c3b;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover,
+.btn:hover {
+  background: #26664f;
+}
+.light {
+  background: #e8eddf;
+  color: #173e34;
+}
+.light:hover {
+  background: #d4e2c6;
+}
+a:hover,
+a.active {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #ce641e;
+  outline-offset: 3px;
+}
+input,
+select,
+textarea {
+  background: white;
+  color: #173e34;
+  border: 1px solid #b9c4bb;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+form,
+.stack {
+  display: grid;
+  gap: 18px;
+}
+.notice,
+small {
+  color: #9c3114;
+}
+.panel,
+dialog {
+  padding: clamp(18px, 3vw, 34px);
+  background: white;
+  border: 1px solid #dce2d8;
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+}
+dialog {
+  margin: auto;
+  width: min(94%, 560px);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #102a2280;
+}
+.cards {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
+}
+@media (max-width: 650px) {
+  nav {
+    font-size: 0.88rem;
+    gap: 12px;
+  }
+  main {
+    padding-top: 24px;
+  }
+  button,
+  .btn {
+    padding: 10px 14px;
+  }
+}
