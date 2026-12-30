@@ -174,13 +174,20 @@ export function StoreHeader({
               Shop
             </Link>
             {!loc.pathname.startsWith("/admin") && <SearchBox key={loc.key} />}
-            <nav>
+            <nav aria-label="Account and shopping">
               {admin && <Link to="/admin">Admin</Link>}
               <details
                 ref={menu}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget))
+                    e.currentTarget.open = false;
+                }}
                 onKeyDown={(e) => {
-                  if (e.key === "Escape" && menu.current)
-                    menu.current.open = false;
+                  if (e.key === "Escape" && e.currentTarget.open) {
+                    e.preventDefault();
+                    e.currentTarget.querySelector("summary")?.focus();
+                    e.currentTarget.open = false;
+                  }
                 }}
               >
                 <summary aria-label={"Account " + user}>
@@ -199,6 +206,7 @@ export function StoreHeader({
               <button
                 className="bag"
                 aria-label="Cart"
+                aria-haspopup="dialog"
                 onClick={() => setOpen(true)}
               >
                 <ShoppingBag size={18} />
