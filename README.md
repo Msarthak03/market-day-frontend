@@ -2,6 +2,8 @@
 
 A responsive grocery storefront built with React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Axios, React Hook Form and Zod.
 
+[Changelog and verification steps](CHANGELOG.md)
+
 ## Features
 
 - Search suggestions, category filters, sorting and pagination
