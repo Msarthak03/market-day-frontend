@@ -27,9 +27,9 @@ import { api, client, session, user } from "./api";
 import { ErrorNote, Status } from "./ui";
 const required = z.string().refine((s) => !!s.trim(), "Required");
 export const signup = z.object({
-  username: required.max(15),
+  username: required.max(15, "Use 15 characters or fewer."),
   password: required,
-  email: z.email(),
+  email: z.email("Enter a valid email address."),
 });
 function Auth({ create = false }: { create?: boolean }) {
   const nav = useNavigate(),
@@ -97,12 +97,16 @@ function Auth({ create = false }: { create?: boolean }) {
               ? "Account created. Sign in to continue."
               : "Sign in to browse the market."}
         </p>
-        <form onSubmit={handleSubmit((v) => send.mutate(v))}>
+        <form noValidate onSubmit={handleSubmit((v) => send.mutate(v))}>
           {(["username", "email", "password"] as const).map((k) =>
             k === "email" && !create ? null : (
               <label key={k}>
-                {k[0].toUpperCase() + k.slice(1)}
+                <span id={`auth-${k}-label`}>{k[0].toUpperCase() + k.slice(1)}</span>
                 <input
+                  required
+                  aria-labelledby={`auth-${k}-label`}
+                  aria-invalid={!!errors[k]}
+                  aria-describedby={errors[k] ? `auth-${k}-error` : undefined}
                   type={k === "username" ? "text" : k}
                   autoComplete={
                     k === "password"
@@ -113,7 +117,9 @@ function Auth({ create = false }: { create?: boolean }) {
                   }
                   {...register(k)}
                 />
-                <small>{errors[k]?.message}</small>
+                <small id={`auth-${k}-error`} aria-live="polite">
+                  {errors[k]?.message}
+                </small>
               </label>
             ),
           )}
